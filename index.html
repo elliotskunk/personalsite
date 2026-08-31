@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elliot Kunz</title>
+<meta name="description" content="Click a finger to explore.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Hi, I'm Elliot.</h1>
+  <p>Click a finger to explore.</p>
+</header>
+
+<main class="hand-nav">
+  <!--
+    PLACEHOLDER HAND: this is a stand-in traced shape, not your photocopier
+    scan. Swap the <image> below for your real scan (see images/README.txt),
+    and I'll re-trace the five <path class="finger"> hitboxes to match its
+    actual finger positions. The viewBox keeps everything scaling correctly
+    from phone to TV regardless of image resolution.
+  -->
+  <svg viewBox="0 0 600 700" role="img" aria-label="Illustration of a hand. Each finger links to a section of the site.">
+    <!-- Swap this <image> for your real scan:
+         <image href="/images/hand-scan.webp" width="600" height="700" preserveAspectRatio="xMidYMid meet" />
+    -->
+    <g id="placeholder-hand" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35">
+      <!-- palm -->
+      <path d="M180,420 Q170,600 220,650 Q300,690 380,650 Q430,600 420,420 Z" />
+      <!-- thumb -->
+      <path d="M180,420 Q120,400 110,340 Q108,300 140,290 Q170,295 185,330 Q195,370 195,420" />
+      <!-- index -->
+      <path d="M225,420 Q220,260 235,180 Q240,150 265,150 Q285,150 288,180 Q290,260 275,420" />
+      <!-- middle -->
+      <path d="M285,420 Q282,220 298,120 Q302,90 325,90 Q347,90 350,120 Q355,220 345,420" />
+      <!-- ring -->
+      <path d="M350,420 Q350,230 365,150 Q368,122 390,122 Q410,122 412,150 Q418,230 405,420" />
+      <!-- pinky -->
+      <path d="M405,420 Q408,270 420,210 Q423,188 442,188 Q460,188 462,210 Q465,270 452,420" />
+    </g>
+
+    <!-- Clickable regions. Slightly padded past the visual outline for touch. -->
+    <g class="finger-group">
+      <a href="/about/" aria-label="Thumb — About">
+        <path class="finger" tabindex="0"
+          d="M100,280 Q90,340 105,400 Q130,435 195,435 L195,300 Q170,275 140,270 Q115,270 100,280 Z" />
+      </a>
+      <text class="finger-label" x="105" y="270">about</text>
+    </g>
+
+    <g class="finger-group">
+      <a href="/projects/" aria-label="Index finger — Projects">
+        <path class="finger" tabindex="0"
+          d="M215,140 Q212,260 218,420 L295,420 Q285,260 280,140 Q265,120 240,120 Q222,124 215,140 Z" />
+      </a>
+      <text class="finger-label" x="220" y="110">projects</text>
+    </g>
+
+    <g class="finger-group">
+      <a href="/writing/" aria-label="Middle finger — Writing">
+        <path class="finger" tabindex="0"
+          d="M280,80 Q276,220 282,420 L360,420 Q358,220 355,80 Q340,58 318,58 Q297,60 280,80 Z" />
+      </a>
+      <text class="finger-label" x="290" y="48">writing</text>
+    </g>
+
+    <g class="finger-group">
+      <a href="/contact/" aria-label="Ring finger — Contact">
+        <path class="finger" tabindex="0"
+          d="M348,110 Q345,240 352,420 L430,420 Q425,240 420,110 Q405,90 384,90 Q363,92 348,110 Z" />
+      </a>
+      <text class="finger-label" x="355" y="80">contact</text>
+    </g>
+
+    <g class="finger-group">
+      <a href="/now/" aria-label="Pinky finger — Now">
+        <path class="finger" tabindex="0"
+          d="M400,175 Q397,290 405,420 L470,420 Q465,290 460,175 Q450,158 432,158 Q412,160 400,175 Z" />
+      </a>
+      <text class="finger-label" x="405" y="145">now</text>
+    </g>
+  </svg>
+</main>
+
+<!-- Always-present, always-accessible fallback nav: works with no JS, no hover,
+     screen readers, and gives a non-hand affordance for anyone who doesn't
+     immediately clock the interaction. -->
+<nav class="fallback-nav" aria-label="Section links">
+  <a href="/about/">About</a>
+  <a href="/projects/">Projects</a>
+  <a href="/writing/">Writing</a>
+  <a href="/contact/">Contact</a>
+  <a href="/now/">Now</a>
+</nav>
+
+<p class="placeholder-note">
+  Placeholder hand shown — swap in your photocopier scan at
+  <code>/images/hand-scan.webp</code> and the hitboxes get re-traced to match.
+</p>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

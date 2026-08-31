@@ -1,0 +1,147 @@
+/* Minimal, dependency-free styles. Kept inline-able small on purpose. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f1ec;
+  --fg: #1a1a1a;
+  --accent: rgba(20, 20, 20, 0.14);
+  --accent-strong: rgba(20, 20, 20, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f;
+    --fg: #f4f1ec;
+    --accent: rgba(244, 241, 236, 0.16);
+    --accent-strong: rgba(244, 241, 236, 0.32);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+header.site-header {
+  text-align: center;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+header.site-header h1 {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.35rem;
+}
+
+header.site-header p {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+  opacity: 0.6;
+}
+
+/* Hand nav container: scales from phone to TV, never crops */
+.hand-nav {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.hand-nav svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.finger {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  transition: fill 150ms ease;
+  outline: none;
+}
+
+.finger:hover,
+.finger:focus-visible {
+  fill: var(--accent);
+}
+
+.finger:active {
+  fill: var(--accent-strong);
+}
+
+.finger-label {
+  font-size: 11px;
+  fill: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+  font-family: inherit;
+}
+
+.finger-group:hover .finger-label,
+.finger:focus-visible + .finger-label {
+  opacity: 0.65;
+}
+
+/* Text fallback nav — always present for accessibility & no-JS/no-hover devices */
+nav.fallback-nav {
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  justify-content: center;
+}
+
+nav.fallback-nav a {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.85rem;
+  opacity: 0.55;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+nav.fallback-nav a:hover,
+nav.fallback-nav a:focus-visible {
+  opacity: 1;
+  border-color: currentColor;
+}
+
+/* Whoosh page-leave transition (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  body.leaving {
+    animation: whoosh-out 260ms ease forwards;
+  }
+}
+
+@keyframes whoosh-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.placeholder-note {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  font-size: 0.75rem;
+  text-align: center;
+  opacity: 0.5;
+  line-height: 1.5;
+}
